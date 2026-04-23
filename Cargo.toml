@@ -1,0 +1,24 @@
+[package]
+name = "h-ld2411s-rs"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.87.0"
+license = "MIT OR Apache-2.0"
+description = "no_std driver for the HLK-LD2411S 24GHz mmWave human presence radar sensor"
+keywords = ["ld2411s", "mmwave", "radar", "embedded", "no-std"]
+categories = ["embedded", "hardware-support", "no-std"]
+
+[lib]
+name = "h_ld2411s"
+doctest = false
+
+[dependencies]
+bisync = "0.3.0"
+embedded-io = "0.7.1"
+embedded-io-async = "0.7.0"
+zerocopy = { version = "0.8", default-features = false, features = ["derive"] }
+
+[features]
+default = ["async"]
+async = []
+blocking = []
